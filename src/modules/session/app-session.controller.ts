@@ -46,7 +46,7 @@ export class AppSessionController {
     @Param('session_id') session_id: string,
     @Query() query: FindAllDto,
   ) {
-    return this.sessionService.findAllSessionMessageIdsUnread(
+    return this.sessionService.findAllSessionMessagesUnread(
       uid,
       session_id,
       query,

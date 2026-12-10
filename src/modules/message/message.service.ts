@@ -323,32 +323,4 @@ export class MessageService {
 
     return PageResponse.list(result, total);
   }
-
-  /* 查询会话下的所有未读消息id */
-  async findAllUnreadIdsBySessionId(
-    uid: number,
-    sessionId: number,
-    query: FindAllDto,
-  ) {
-    const { current = 1, pageSize = 10 } = query || {};
-    const qb = this.messageRepository
-      .createQueryBuilder('message')
-      .leftJoin(
-        'message.read_records',
-        'readRecords',
-        'readRecords.user_id = :uid',
-        { uid },
-      )
-      .where('message.session_primary_id = :sessionId', { sessionId })
-      .andWhere('message.sender_id != :uid', { uid })
-      .andWhere('readRecords.id IS NULL')
-      .orderBy('message.create_time', 'DESC')
-      .limit(pageSize)
-      .offset(pageSize * (current - 1))
-      .select(['message.id']);
-
-    const [messages, total] = await qb.getManyAndCount();
-
-    return PageResponse.list(messages, total);
-  }
 }

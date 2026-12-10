@@ -697,21 +697,4 @@ export class SessionService {
     }
     return this.messageService.findAllUnreadBySessionId(uid, session.id, query);
   }
-
-  /* 分页查询会话未读消息id */
-  async findAllSessionMessageIdsUnread(
-    uid: number,
-    session_id: string,
-    query: FindAllDto,
-  ) {
-    const session = await this.verifySessionBySessionId(uid, session_id);
-    if (!session) {
-      return PageResponse.list([], 0);
-    }
-    return this.messageService.findAllUnreadIdsBySessionId(
-      uid,
-      session.id,
-      query,
-    );
-  }
 }
